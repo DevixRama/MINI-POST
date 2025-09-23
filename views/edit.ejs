@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Post Input -->
+    <form class="mt-4" method="post" action="/update/<%= Post._id %>">
+        <textarea name="editContent" id="postInput" class="w-full resize-none p-2 border rounded-md outline-none"
+            placeholder="What's on your mind?"><%= Post.content %></textarea>
+        <button class="mt-2 w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600">Post</button>
+    </form>
+
+</body>
+
+</html>

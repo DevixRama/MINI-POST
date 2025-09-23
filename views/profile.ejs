@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-gray-100 p-4 min-h-screen">
+
+    <div class="flex justify-between">
+
+        <div class="w-full h-60 flex justify-center align-center flex-col max-w-lg bg-white p-6 rounded-lg shadow-lg">
+            <!-- Profile Section -->
+            <div class="flex items-center space-x-4">
+
+                <a href="/upload">
+                    <img src="/images/uploads/<%= User.profilepic %>" alt="Profile Photo"
+                        class="w-20 m-2 h-20 object-cover rounded-full border border-gray-300 overflow-hidden ">
+                </a>
+
+
+                <div>
+                    <h2 class="text-xl font-bold">
+                        <%= User.fullname%>
+                    </h2>
+                    <p class="text-gray-500">@<%= User.fullname%>
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- Post Input -->
+            <form class="" method="post" action="/post">
+                <textarea name="content" id="postInput" class="w-full resize-none p-2 border rounded-md outline-none"
+                    placeholder="What's on your mind?"></textarea>
+                <button class="mt-2 w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600">Post</button>
+            </form>
+
+        </div>
+
+        <div>
+            <button class="bg-red-600 px-5 py-2 font-medium text-white rounded"><a href="/logout">Logout</a></button>
+        </div>
+
+    </div>
+    <!-- post save area -->
+    <h1 class="font-bold text-2xl mt-6">Your Posts</h1>
+    <div class="area flex flex-row">
+
+        <% User.posts.forEach(function(post){ %>
+            <div class="box my-2 mr-3 py-2 px-4 w-80 h-52 rounded-md shadow-lg flex justify-around flex-col bg-white">
+                <h3 class="text-blue-500">@<%= (User.fullname).split(" ").join("") %></h3>
+                <p><%= post.content %> </p>
+                <span><%= post.likes.length %> likes</span>
+                <div class=" flex justify-between gap-4">
+                        <a class="" href="/like/<%= post._id %>">
+                            <%- (post.likes.length===0) ? "<i class='bx bx-heart'></i>" :"<i class='bx bxs-heart'></i>" %>
+                        </a>
+                        <a class="text-gray-500" href="/edit/<%= post._id %>">edit</a>
+                        <a class="text-red-500" href="/delete/<%= post._id %>">Delete</a>
+
+
+            </div>
+    </div>
+    <% }) %>
+
+
+
+        </div>
+
+</body>
+
+</html>

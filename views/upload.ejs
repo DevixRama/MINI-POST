@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex justify-between min-h-screen">
+
+    <div class="w-full h-40 flex gap-4 flex-col max-w-lg bg-white p-4 mx-8 my-4 rounded-lg shadow-lg">
+        <!-- Profile Section -->
+
+        <h1 class=" text-2xl font-bold">Upload pic</h1>
+
+        <form class="flex flex-col gap-4" action="/upload" method="post" enctype="multipart/form-data">
+            <input name="image" type="file">
+            <input class="bg-black rounded-md text-white p-2" type="submit">
+        </form>
+
+        <div>
+            <button class="bg-black px-5 py-2 font-medium text-white rounded"><a href="/profile">Profile</a></button>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
